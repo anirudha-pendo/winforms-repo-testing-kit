@@ -136,7 +136,7 @@ the SDK's saved queue and anonymous id. After changing code on the branch, run
    body parts are inserted. See the known bug in section 6.
 
 On the default branch, the API key is `e9e30add-5a03-4d54-bbc3-9fdfbad91e20` and the data host is
-`https://data.pendo-dev.pendo-dev.com`. The Pendo app admin page is
+`https://data.pendo-dev.pendo-dev.com`. Raw events for this key can be checked on the Pendo app admin page:
 https://app.pendo-dev.pendo-dev.com/s/6232945718460416/admin/app/5488059650146304?tab=details
 
 ---
@@ -216,6 +216,11 @@ on-disk queue (`~/.wine/drive_c/users/$USER/AppData/Local/Pendo/Desktop/<hash>/q
 - Killing the app (as `70-run.sh` does) skips the SDK's 1-second flush at exit. Anything unsent goes out at
   the next launch.
 - Use `grep track /tmp/pendo-events.log` for the track events alone.
+- To confirm Pendo received the events, open the app's raw events in the Pendo admin (sign-in needed, so
+  this is for the human; agents give the link):
+  https://app.pendo-dev.pendo-dev.com/s/6232945718460416/admin/app/5488059650146304?tab=details
+  Events appear there a few minutes after the SDK sends its batch, under the visitor and account IDs shown in
+  the watcher log (`1` / `1` for the Ironworks admin).
 
 ### Event checklist for `e2e/install-and-track-events`
 
@@ -294,5 +299,7 @@ When asked to test a branch, report:
 - the checklist table above with fired / not fired and the properties from `/tmp/pendo-events.log`
 - any `SendFailed` lines from `/tmp/pendo-diag.log` and exceptions from `/tmp/gymcim-errors.log`
 - app bugs found, kept separate from Linux or Wine limitations (section 6)
+- the raw events link, so the human can confirm the events arrived in Pendo:
+  https://app.pendo-dev.pendo-dev.com/s/6232945718460416/admin/app/5488059650146304?tab=details
 
 Never commit or push to the Gymcim repo from this setup. The local branch carries Linux-only patches.

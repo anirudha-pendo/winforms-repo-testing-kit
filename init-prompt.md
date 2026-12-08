@@ -24,11 +24,17 @@ Read gymcim-winforms-cloud/GUIDE.md in this repo and follow it exactly.
 5. Finish with the event checklist table from section 5: for each event, say whether it fired and list
    its properties from /tmp/pendo-events.log. Include any SendFailed lines from /tmp/pendo-diag.log
    and errors from /tmp/gymcim-errors.log, and keep app bugs separate from Linux/Wine limitations.
+6. End with this link so I can check the raw events in Pendo:
+   https://app.pendo-dev.pendo-dev.com/s/6232945718460416/admin/app/5488059650146304?tab=details
 
 Do not commit or push anything to the Gymcim repo.
 ```
 
 ## Notes
+
+- Raw events for the branch's API key are on the Pendo admin page (you need to sign in to Pendo):
+  [app.pendo-dev.pendo-dev.com, Gymcim app details](https://app.pendo-dev.pendo-dev.com/s/6232945718460416/admin/app/5488059650146304?tab=details).
+  Events show up a few minutes after the SDK sends them (it sends about every 2 minutes).
 
 - The first run takes several minutes (it installs SQL Server and Wine). Relaunching afterwards takes seconds.
 - Open the **Desktop** panel in the agent view once the agent says the login window is up. If it only shows a
