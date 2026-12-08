@@ -13,7 +13,9 @@ which events to expect, and what is known not to work.
 
 ## 0. For the human: what to send your agent
 
-1. Start a cloud agent on **this repository** (the one containing `gymcim-winforms-cloud/`).
+1. Start a cloud agent on **this repository**,
+   [`anirudha-pendo/winforms-repo-testing-kit`](https://github.com/anirudha-pendo/winforms-repo-testing-kit).
+   Ask its owner to add you as a collaborator first if it is private.
 2. Upload the three Pendo SDK packages into the chat. They are not on any public feed, so ask the
    team for them:
    - `Pendo.Desktop.0.1.0-preview.1.nupkg`
