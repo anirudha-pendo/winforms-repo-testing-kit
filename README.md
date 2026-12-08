@@ -1,23 +1,43 @@
 # WinForms Test Bench
 
-A small Windows Forms app for trying out WinForms on Linux using [Mono](https://www.mono-project.com/).
-It exercises common controls: menu strip, tabs, text box, combo box, check box, buttons, list box,
-data grid, progress bar, timer, message boxes, and a status bar.
+A small Windows Forms app for trying out WinForms on Linux. It exercises common controls: menu strip,
+tabs, text box, combo box, check box, buttons, list box, data grid, progress bar, timer, message boxes,
+and a status bar.
 
-## Requirements
+The same `src/Program.cs` runs two ways:
 
-- Linux with a graphical display (X11)
-- Mono: `sudo apt-get install -y mono-complete`
+| Runtime | How | Notes |
+|---|---|---|
+| .NET 8 (modern WinForms) | Self-contained `win-x64` build run under Wine | Real Microsoft WinForms code, so behavior matches Windows closely |
+| Mono (.NET Framework 4.x) | Native Linux build | Mono's own WinForms reimplementation; older API, looks different |
 
-## Build and run
+## Modern WinForms (.NET 8) under Wine
+
+Requirements:
+
+- Linux with an X11 display
+- Wine 9+: `sudo apt-get install -y wine64`
+- The official .NET 8 SDK from Microsoft (distro source-built SDKs omit the Windows Desktop targets):
+  ```bash
+  curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0 --install-dir ~/.dotnet
+  ```
+
+Run:
 
 ```bash
+./run-wine.sh
+```
+
+This publishes `publish/WinFormsDemo.exe` with the .NET runtime bundled, so nothing needs installing
+inside Wine. To test another modern WinForms project the same way, publish it with
+`-r win-x64 --self-contained -p:EnableWindowsTargeting=true` and run the exe with `wine`.
+
+Wine does not support WebView2, so apps that embed it will fail on those screens.
+
+## Mono (.NET Framework 4.x)
+
+```bash
+sudo apt-get install -y mono-complete
 ./build.sh
 mono bin/WinFormsDemo.exe
 ```
-
-## Notes
-
-Mono implements the .NET Framework 4.x WinForms API, not modern .NET (6+). Controls render with
-Mono's own drawing, so they look slightly different from real Windows. Use it for checking layout,
-events, and logic; do final visual checks on Windows.
