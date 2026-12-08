@@ -1,0 +1,39 @@
+# Init prompt for a new cloud agent
+
+Start a Cursor / Grok Build cloud agent on this repository
+([anirudha-pendo/winforms-repo-testing-kit](https://github.com/anirudha-pendo/winforms-repo-testing-kit))
+and paste the prompt below as the first message. Nothing needs to be uploaded: the Pendo SDK packages are in
+`gymcim-winforms-cloud/pendo-nupkgs/`.
+
+To test another branch, change `e2e/install-and-track-events` in step 1.
+
+```text
+Read gymcim-winforms-cloud/GUIDE.md in this repo and follow it exactly.
+
+1. Set up and run the Gymcim WinForms app from
+   https://github.com/anirudha-pendo/Gymcim-WinForms-WebView on branch e2e/install-and-track-events,
+   using the Pendo .nupkg files in gymcim-winforms-cloud/pendo-nupkgs/
+   (export GYMCIM_BRANCH=<branch> and run gymcim-winforms-cloud/scripts/run-all.sh, as in section 2).
+2. When the login window is up on the desktop (display :1), tell me so I can open the Desktop panel.
+3. Sign in as the Ironworks admin (scripts/login.sh) and use the app like a real user, in the order from
+   the guide's "Data dependencies" section: create a schedule, add an exercise, create a customer,
+   search customers, add a body measurement, edit the customer, then try the delete flows and the
+   Settings screens. Take a screenshot before each click so you hit the right spot.
+4. Skip the wrong-password login until the very end (it freezes the app under Wine), and skip the
+   Fitness guide (WebView2 does not work on Linux).
+5. Finish with the event checklist table from section 5: for each event, say whether it fired and list
+   its properties from /tmp/pendo-events.log. Include any SendFailed lines from /tmp/pendo-diag.log
+   and errors from /tmp/gymcim-errors.log, and keep app bugs separate from Linux/Wine limitations.
+
+Do not commit or push anything to the Gymcim repo.
+```
+
+## Notes
+
+- The first run takes several minutes (it installs SQL Server and Wine). Relaunching afterwards takes seconds.
+- Open the **Desktop** panel in the agent view once the agent says the login window is up. If it only shows a
+  spinner, close it and open it again.
+- For a quick check instead of the full event test, replace step 3 with: "Sign in, open Customers, add one
+  customer, and show me the Pendo events it produced."
+- To test a newer Pendo SDK build, upload its `.nupkg` files to the chat and add: "Use the .nupkg files I
+  uploaded instead of pendo-nupkgs/."

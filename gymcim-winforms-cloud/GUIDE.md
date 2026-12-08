@@ -16,17 +16,16 @@ which events to expect, and what is known not to work.
 1. Start a cloud agent on **this repository**,
    [`anirudha-pendo/winforms-repo-testing-kit`](https://github.com/anirudha-pendo/winforms-repo-testing-kit).
    Ask its owner to add you as a collaborator first if it is private.
-2. Upload the three Pendo SDK packages into the chat. They are not on any public feed, so ask the
-   team for them:
-   - `Pendo.Desktop.0.1.0-preview.1.nupkg`
-   - `Pendo.Desktop.WinForms.0.1.0-preview.1.nupkg`
-   - `Pendo.Desktop.WebView2.0.1.0-preview.1.nupkg`
+2. Nothing to upload: the three Pendo SDK preview packages (`Pendo.Desktop`, `Pendo.Desktop.WinForms`,
+   `Pendo.Desktop.WebView2`, version `0.1.0-preview.1`) are in `gymcim-winforms-cloud/pendo-nupkgs/`.
+   They are not on any public feed, which is why this repo is private; do not copy them anywhere public.
+   To test a newer SDK build, upload its `.nupkg` files to the chat and tell the agent to use them.
 3. Paste this prompt (change the branch if needed):
 
 ```text
 Follow gymcim-winforms-cloud/GUIDE.md in this repo exactly.
 Run the Gymcim WinForms app from https://github.com/anirudha-pendo/Gymcim-WinForms-WebView
-on branch e2e/install-and-track-events, using the three Pendo .nupkg files I uploaded to this chat.
+on branch e2e/install-and-track-events, using the Pendo .nupkg files in gymcim-winforms-cloud/pendo-nupkgs/.
 When the login window is up on the desktop, sign in as the Ironworks admin and use the app to trigger
 every event in the guide's event checklist. Report a table of each event: did it fire, and its properties,
 taken from /tmp/pendo-events.log. Do not push anything to the Gymcim repo.
@@ -44,7 +43,7 @@ taken from /tmp/pendo-events.log. Do not push anything to the Gymcim repo.
 | .NET Framework runtime | Wine 9 + **wine-mono 8.1.0** | MetroModernUI calls `user32.dll` directly (for example `ShowScrollBar`). Native Mono on Linux crashes on those calls; Wine provides them. |
 | SQL Server LocalDB | SQL Server 2022 Developer for Linux on `127.0.0.1,1433`, user `sa` | LocalDB only exists on Windows. |
 | Segoe UI font | Inter / Liberation Sans registered under the Windows names | MetroModernUI and the designer files ask for Segoe UI by name. |
-| Pendo NuGet feed | Local folder of the uploaded `.nupkg` files | `Pendo.Desktop*` 0.1.0-preview.1 is not published on the feed in `nuget.config`. |
+| Pendo NuGet feed | Local folder built from `pendo-nupkgs/` (or uploaded `.nupkg` files) | `Pendo.Desktop*` 0.1.0-preview.1 is not published on the feed in `nuget.config`. |
 | Pendo network calls | Real: events go to `https://data.pendo-dev.pendo-dev.com` | That host is reachable from the VMs. |
 
 The Pendo SDK has no native (P/Invoke) code, so it runs unchanged under wine-mono.
@@ -62,15 +61,24 @@ All commands run from the repository root. Each script is safe to re-run.
 cd gymcim-winforms-cloud/scripts
 chmod +x *.sh *.py
 
-# The chat uploads land in ~/.cursor/projects/<project>/uploads/ (the file names get a random suffix; that is fine).
-UPLOADS=$(dirname "$(ls ~/.cursor/projects/*/uploads/Pendo.Desktop.0.1.0-preview.1*.nupkg | head -1)")
-
 # Optional: test another branch or fork
 # export GYMCIM_BRANCH=novus/pendo-track-events-winforms
 # export GYMCIM_REPO_URL=https://github.com/<owner>/<repo>
 
-./run-all.sh "$UPLOADS"
+./run-all.sh
 ```
+
+This uses the packages in `gymcim-winforms-cloud/pendo-nupkgs/`. To use different SDK builds that the user
+uploaded to the chat instead (uploads land in `~/.cursor/projects/<project>/uploads/`, with a random suffix
+in the file name, which the script removes):
+
+```bash
+UPLOADS=$(dirname "$(ls ~/.cursor/projects/*/uploads/Pendo.Desktop.*.nupkg | head -1)")
+rm -rf ~/pendo-feed && ./run-all.sh "$UPLOADS"
+```
+
+If the uploaded version differs from `0.1.0-preview.1`, the branch's `packages.config` and `.csproj` must
+reference that version too.
 
 `run-all.sh` runs these steps in order. Run them one at a time when debugging:
 
@@ -79,7 +87,7 @@ UPLOADS=$(dirname "$(ls ~/.cursor/projects/*/uploads/Pendo.Desktop.0.1.0-preview
 | `00-install.sh` | apt: mono-complete, wine64, xdotool, scrot; nuget.exe; wine-mono; font aliases; SQL Server 2022 + mssql-tools18; libldap 2.5 from Ubuntu 22.04 (SQL Server needs it on 24.04) | 3 to 6 min the first time |
 | `10-start-sql.sh` | Starts `sqlservr` detached (no systemd on the VM) and waits for logins | 10 to 20 s |
 | `20-checkout.sh` | Clones the repo to `/agent/repos/Gymcim-WinForms-WebView` and checks out `origin/$GYMCIM_BRANCH` as the local branch `local/linux-run-<branch>` | seconds |
-| `30-restore.sh <dir>` | Copies the `.nupkg` files to `~/pendo-feed` (removing the upload suffix) and runs `nuget restore` | seconds |
+| `30-restore.sh [dir]` | Copies the `.nupkg` files (default `../pendo-nupkgs/`) to `~/pendo-feed`, removing any upload suffix, and runs `nuget restore` | seconds |
 | `40-patch.py` | Linux-only test patches (section 3) | instant |
 | `50-build.sh` | `xbuild` with two extra references (section 3) | about 10 s |
 | `60-db.sh` | Drops and recreates the `Gymcim` database from `db_gymcim.sql`, widens `Logs.LogMessage`, seeds body parts, prints the logins | seconds |
@@ -264,7 +272,7 @@ Read the exact property names from the branch with:
 
 | Symptom | Cause and fix |
 |---|---|
-| `Package 'Pendo.Desktop...' is not found` | The `.nupkg` files were not passed. Run `./30-restore.sh <upload folder>`. |
+| `Package 'Pendo.Desktop...' is not found` | `pendo-nupkgs/` is missing or holds a different version than the branch references. Check `ls ../pendo-nupkgs`, or pass a folder with the right files: `./30-restore.sh <folder>`. |
 | `sqlservr: error while loading shared libraries: liblber-2.5.so.0` | Re-run `./00-install.sh` (it installs libldap 2.5). |
 | App frozen; logs show nothing new | Usually a `MetroMessageBox` (see section 6.2) or SQL Server down. Check `./10-start-sql.sh`, then `./70-run.sh`. |
 | "An error occurred while updating the entries" | The Logs column (section 6.1). Re-run `./60-db.sh` without `KEEP_LOG_COLUMN`. Other SQL errors: create an Extended Events session for `error_reported` and retry. |

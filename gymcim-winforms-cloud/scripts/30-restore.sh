@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Restores NuGet packages. Pendo.Desktop* preview packages are not on any public feed, so they are
-# read from a local folder of .nupkg files.
-# Usage: 30-restore.sh [folder-containing-uploaded-nupkgs]
+# read from a local folder of .nupkg files: the kit's pendo-nupkgs/ folder by default, or a folder you pass
+# (for example chat uploads of a newer SDK build).
+# Usage: 30-restore.sh [folder-containing-nupkgs]
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 
-SRC="${1:-}"
+SRC="${1:-$KIT_DIR/pendo-nupkgs}"
 mkdir -p "$PENDO_FEED_DIR"
 if [ -n "$SRC" ]; then
   # Chat uploads get a random suffix (Pendo.Desktop.0.1.0-preview.1_9f13.nupkg); NuGet needs the plain name.

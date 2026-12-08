@@ -5,7 +5,8 @@ This repo has two parts:
 - **[`gymcim-winforms-cloud/`](gymcim-winforms-cloud/GUIDE.md)**: a guide and scripts for running the
   Gymcim .NET Framework WinForms app (any branch, including the Pendo desktop SDK branches) on a
   Cursor / Grok Build cloud agent with Wine, wine-mono and SQL Server for Linux, and for checking the Pendo
-  events it sends. Start with [`GUIDE.md`](gymcim-winforms-cloud/GUIDE.md).
+  events it sends. Start with [`GUIDE.md`](gymcim-winforms-cloud/GUIDE.md). To start a new agent, paste
+  the prompt in [`init-prompt.md`](init-prompt.md).
 - **WinForms Test Bench** (below): a small sample app used to check that WinForms runs at all.
 
 ## WinForms Test Bench
