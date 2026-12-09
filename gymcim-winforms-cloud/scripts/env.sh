@@ -2,6 +2,7 @@
 export GYMCIM_REPO_URL="${GYMCIM_REPO_URL:-https://github.com/anirudha-pendo/Gymcim-WinForms-WebView}"
 export GYMCIM_BRANCH="${GYMCIM_BRANCH:-e2e/install-and-track-events}"
 export GYMCIM_DIR="${GYMCIM_DIR:-/agent/repos/Gymcim-WinForms-WebView}"
+export PENDO_NUGET_FEED="${PENDO_NUGET_FEED:-https://pendo.jfrog.io/artifactory/api/nuget/v3/pendo-desktop-nuget-release/index.json}"
 export PENDO_FEED_DIR="${PENDO_FEED_DIR:-$HOME/pendo-feed}"
 export SQL_SA_PASSWORD="${SQL_SA_PASSWORD:-Gymcim!Local2026}"
 export DISPLAY="${DISPLAY:-:1}"

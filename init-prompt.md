@@ -2,8 +2,8 @@
 
 Start a Cursor / Grok Build cloud agent on this repository
 ([anirudha-pendo/winforms-repo-testing-kit](https://github.com/anirudha-pendo/winforms-repo-testing-kit))
-and paste the prompt below as the first message. Nothing needs to be uploaded: the Pendo SDK packages are in
-`gymcim-winforms-cloud/pendo-nupkgs/`.
+and paste the prompt below as the first message. Nothing needs to be uploaded: the Pendo SDK restores from
+Pendo's public JFrog feed (`pendo-desktop-nuget-release`).
 
 To test another branch, change `e2e/install-and-track-events` in step 1.
 
@@ -12,7 +12,7 @@ Read gymcim-winforms-cloud/GUIDE.md in this repo and follow it exactly.
 
 1. Set up and run the Gymcim WinForms app from
    https://github.com/anirudha-pendo/Gymcim-WinForms-WebView on branch e2e/install-and-track-events,
-   using the Pendo .nupkg files in gymcim-winforms-cloud/pendo-nupkgs/
+   with the Pendo SDK from Pendo's JFrog feed
    (export GYMCIM_BRANCH=<branch> and run gymcim-winforms-cloud/scripts/run-all.sh, as in section 2).
 2. When the login window is up on the desktop (display :1), tell me so I can open the Desktop panel.
 3. Sign in as the Ironworks admin (scripts/login.sh) and use the app like a real user, in the order from
@@ -41,5 +41,5 @@ Do not commit or push anything to the Gymcim repo.
   spinner, close it and open it again.
 - For a quick check instead of the full event test, replace step 3 with: "Sign in, open Customers, add one
   customer, and show me the Pendo events it produced."
-- To test a newer Pendo SDK build, upload its `.nupkg` files to the chat and add: "Use the .nupkg files I
-  uploaded instead of pendo-nupkgs/."
+- To test an unreleased Pendo SDK build, upload its `.nupkg` files to the chat and add: "Use the .nupkg files
+  I uploaded instead of the JFrog feed."
